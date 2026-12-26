@@ -14786,10 +14786,13 @@ describe("ACP v2 auth", () => {
       });
       await authUpdate(1);
 
+      // A login without a gateway changes nothing, before and after a real one.
+      await agent.request(v2.methods.agent.auth.login, { methodId: "gateway" });
       await agent.request(v2.methods.agent.auth.login, {
         methodId: "gateway",
         _meta: { gateway: { baseUrl: "https://gateway.example.com", headers: {} } },
       });
+      await agent.request(v2.methods.agent.auth.login, { methodId: "gateway" });
       expect((await authUpdate(2)).authStatus).toMatchObject({
         kind: "gateway",
         detail: "gateway.example.com",

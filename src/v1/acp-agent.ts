@@ -2550,7 +2550,9 @@ export class ClaudeAcpAgent {
    */
   async authenticate(_params: AuthenticateRequest): Promise<void> {
     if (isGatewayAuthMethod(_params.methodId)) {
-      this.gatewayAuthRequest = validatedGatewayAuthRequest(_params);
+      const request = validatedGatewayAuthRequest(_params);
+      if (!request) return;
+      this.gatewayAuthRequest = request;
       // The gateway holds the credentials from here on, so it replaces
       // whatever the CLI store reported. Bumping the epoch discards any probe
       // that started before this login: its answer is now stale.
